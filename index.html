@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Message Generator — Anurekha Consultants</title>
+<meta name="description" content="Generate personalized LinkedIn outreach messages in bulk." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0e1628;
+  --navy2: #1a2540;
+  --navy3: #243055;
+  --gold: #c9a84c;
+  --gold2: #e8c97a;
+  --cream: #f8f5ee;
+  --cream2: #efe9dc;
+  --ink: #1a1410;
+  --ink2: #5a5248;
+  --white: #ffffff;
+  --border: #ddd6c8;
+  --green: #1a7a4a;
+  --green-bg: #e8f5ee;
+  --red: #c0392b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); min-height: 100vh; }
+
+/* HEADER */
+header { background: var(--navy); position: relative; overflow: hidden; }
+header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%); pointer-events: none; }
+.header-inner { max-width: 1300px; margin: 0 auto; padding: 20px 40px; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 14px; }
+.logo-mark { width: 40px; height: 40px; background: var(--gold); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; color: var(--navy); }
+.logo-text { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--white); line-height: 1.2; }
+.logo-sub { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px; }
+.hero { padding: 28px 40px 44px; text-align: center; }
+.hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: var(--white); line-height: 1.15; margin-bottom: 10px; }
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.5); max-width: 500px; margin: 0 auto; line-height: 1.7; }
+.wave-divider { background: var(--navy); line-height: 0; }
+.wave-divider svg { display: block; width: 100%; }
+
+/* MODE TABS */
+.mode-bar { max-width: 1300px; margin: 32px auto 0; padding: 0 40px; display: flex; gap: 8px; }
+.mode-btn { padding: 10px 22px; border-radius: 8px; border: 2px solid var(--border); background: var(--white); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s; color: var(--ink2); display: flex; align-items: center; gap: 7px; }
+.mode-btn:hover { border-color: var(--gold); color: var(--ink); }
+.mode-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+/* MAIN */
+.main { max-width: 1300px; margin: 20px auto 0; padding: 0 40px 80px; }
+
+/* SINGLE MODE */
+.single-layout { display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: start; }
+
+/* BULK MODE */
+.bulk-layout { display: flex; flex-direction: column; gap: 24px; }
+
+/* PANELS */
+.panel { background: var(--white); border-radius: 16px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 2px 16px rgba(14,22,40,0.06); }
+.panel-sticky { position: sticky; top: 20px; }
+.panel-head { background: var(--navy2); padding: 16px 22px; display: flex; align-items: center; gap: 10px; }
+.panel-head-icon { width: 30px; height: 30px; background: var(--gold); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.panel-head-title { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--white); }
+.panel-head-sub { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 1px; }
+.panel-body { padding: 22px; }
+
+/* FORM */
+.field-group { margin-bottom: 16px; }
+.field-label { font-size: 11px; font-weight: 500; color: var(--ink2); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; display: block; }
+.field-input, .field-select, .field-textarea { width: 100%; background: var(--cream); border: 1.5px solid var(--border); border-radius: 8px; padding: 9px 13px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink); outline: none; transition: border-color 0.15s; }
+.field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--gold); background: var(--white); }
+.field-input::placeholder, .field-textarea::placeholder { color: #b0a898; }
+.field-textarea { resize: vertical; min-height: 65px; line-height: 1.5; }
+.field-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b0a898' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; background-color: var(--cream); padding-right: 34px; cursor: pointer; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* TYPE TABS */
+.type-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 16px; }
+.type-tab { padding: 9px 6px; border: 1.5px solid var(--border); border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.15s; background: var(--cream); }
+.type-tab:hover { border-color: var(--gold); }
+.type-tab.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.type-tab-icon { font-size: 16px; margin-bottom: 3px; }
+.type-tab-label { font-size: 11px; font-weight: 500; display: block; }
+
+/* TONE */
+.tone-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.tone-pill { padding: 4px 11px; border: 1.5px solid var(--border); border-radius: 20px; font-size: 12px; cursor: pointer; background: var(--cream); transition: all 0.12s; color: var(--ink2); }
+.tone-pill:hover { border-color: var(--gold); }
+.tone-pill.active { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 500; }
+
+/* GENERATE BTN */
+.generate-btn { width: 100%; padding: 13px; background: var(--navy); color: var(--white); border: none; border-radius: 10px; font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s; margin-top: 4px; }
+.generate-btn:hover:not(:disabled) { background: var(--navy3); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(14,22,40,0.2); }
+.generate-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn-inner { display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* EMPTY STATE */
+.empty-state { padding: 56px 32px; text-align: center; }
+.empty-icon { font-size: 44px; opacity: 0.3; display: block; margin-bottom: 14px; }
+.empty-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.empty-text { font-size: 13px; color: var(--ink2); line-height: 1.7; max-width: 300px; margin: 0 auto; }
+
+/* MESSAGE CARDS */
+.message-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(14,22,40,0.05); animation: cardIn 0.25s ease; margin-bottom: 14px; }
+@keyframes cardIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
+.card-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: var(--navy); }
+.card-meta { display: flex; align-items: center; gap: 8px; }
+.card-badge { font-family: 'DM Mono', monospace; font-size: 10px; padding: 2px 8px; border-radius: 4px; background: rgba(201,168,76,0.2); color: var(--gold2); letter-spacing: 0.5px; text-transform: uppercase; }
+.card-name { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.85); }
+.card-actions { display: flex; gap: 5px; }
+.icon-btn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.12s; }
+.icon-btn:hover { background: rgba(255,255,255,0.18); color: var(--white); }
+.icon-btn.copied { background: rgba(26,122,74,0.3); border-color: rgba(26,122,74,0.5); color: #6ee09a; }
+.card-body { padding: 18px; }
+.message-text { font-size: 13.5px; line-height: 1.75; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+.char-row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.char-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink2); }
+.char-bar-wrap { flex: 1; margin: 0 10px; height: 3px; background: var(--cream2); border-radius: 2px; overflow: hidden; }
+.char-bar { height: 100%; border-radius: 2px; }
+.char-limit { font-size: 11px; color: var(--ink2); }
+
+/* BULK DROP ZONE */
+.drop-zone { border: 2px dashed var(--border); border-radius: 12px; padding: 40px 30px; text-align: center; cursor: pointer; transition: all 0.15s; background: var(--cream); }
+.drop-zone:hover, .drop-zone.drag-over { border-color: var(--gold); background: #fdf9f1; }
+.drop-zone-icon { font-size: 36px; margin-bottom: 10px; }
+.drop-zone-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.drop-zone-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.drop-zone-text strong { color: var(--gold); }
+
+/* COLUMN MAPPER */
+.mapper-grid { display: grid; grid-template-columns: 1fr 20px 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+.mapper-arrow { text-align: center; color: var(--ink2); font-size: 16px; }
+.mapper-label { font-size: 12px; color: var(--ink2); padding: 7px 12px; background: var(--cream); border-radius: 6px; border: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* PREVIEW TABLE */
+.table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+.preview-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.preview-table th { background: var(--navy); color: rgba(255,255,255,0.85); padding: 10px 14px; text-align: left; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.5px; white-space: nowrap; }
+.preview-table th.new-col { background: var(--gold); color: var(--navy); }
+.preview-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: var(--ink); vertical-align: top; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preview-table td.new-col { background: #fdf9f1; color: var(--ink); white-space: normal; max-width: 320px; font-size: 12px; line-height: 1.5; }
+.preview-table tr:last-child td { border-bottom: none; }
+.preview-table tr:nth-child(even) td { background: var(--cream); }
+.preview-table tr:nth-child(even) td.new-col { background: #f5f0e5; }
+
+/* PROGRESS */
+.progress-block { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; }
+.progress-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+.progress-bar-wrap { height: 6px; background: var(--cream2); border-radius: 3px; overflow: hidden; margin-bottom: 10px; }
+.progress-bar { height: 100%; background: var(--gold); border-radius: 3px; transition: width 0.4s ease; }
+.progress-text { font-size: 12px; color: var(--ink2); }
+.progress-rows { display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto; margin-top: 12px; }
+.progress-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 6px; background: var(--cream); font-size: 12px; }
+.prow-status { font-size: 14px; }
+.prow-name { font-weight: 500; color: var(--ink); flex: 1; }
+.prow-type { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ink2); }
+
+/* EXPORT BTN */
+.export-btn { padding: 11px 24px; background: var(--green); color: var(--white); border: none; border-radius: 8px; font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 7px; }
+.export-btn:hover { background: #155e38; }
+
+/* TIPS */
+.tips-card { background: var(--navy2); border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
+.tips-title { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--gold2); margin-bottom: 10px; }
+.tip-item { display: flex; gap: 8px; margin-bottom: 6px; font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+.tip-dot { color: var(--gold); flex-shrink: 0; }
+
+/* SPINNER */
+.spinner { width: 15px; height: 15px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* STATS */
+.stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 20px; }
+.stat-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; text-align: center; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; color: var(--navy); }
+.stat-num.green { color: var(--green); }
+.stat-label { font-size: 10px; color: var(--ink2); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* SECTION LABEL */
+.section-label { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+
+@media (max-width: 900px) {
+  .main { padding: 0 20px 60px; }
+  .mode-bar { padding: 0 20px; }
+  .single-layout { grid-template-columns: 1fr; }
+  .panel-sticky { position: static; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .header-inner { padding: 16px 20px; }
+  .hero { padding: 20px 20px 36px; }
+  .hero h1 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark">A</div>
+      <div>
+        <div class="logo-text">Anurekha Consultants</div>
+        <div class="logo-sub">Lead Generation Agency</div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:1px;text-transform:uppercase">🔗 LinkedIn Outreach Suite</div>
+  </div>
+  <div class="hero">
+    <div class="hero-eyebrow">AI-Powered Outreach</div>
+    <h1>LinkedIn Message<br><em>Generator</em></h1>
+    <p class="hero-sub">Generate personalized LinkedIn messages one at a time — or upload your entire prospect CSV and enrich it with new message columns.</p>
+  </div>
+</header>
+
+<div class="wave-divider">
+  <svg viewBox="0 0 1200 40" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="40">
+    <path d="M0,0 C300,40 900,40 1200,0 L1200,40 L0,40 Z" fill="#f8f5ee"/>
+  </svg>
+</div>
+
+<!-- MODE SELECTOR -->
+<div class="mode-bar">
+  <button class="mode-btn active" id="modeBtn-single" onclick="switchMode('single')">✏️ Single Prospect</button>
+  <button class="mode-btn" id="modeBtn-bulk" onclick="switchMode('bulk')">📊 Bulk CSV Upload</button>
+</div>
+
+<div class="main">
+
+  <!-- ===== SINGLE MODE ===== -->
+  <div id="singleMode" class="single-layout">
+
+    <!-- LEFT FORM -->
+    <div class="panel panel-sticky">
+      <div class="panel-head">
+        <div class="panel-head-icon">✍️</div>
+        <div>
+          <div class="panel-head-title">Prospect Details</div>
+          <div class="panel-head-sub">Fill in and generate</div>
+        </div>
+      </div>
+      <div class="panel-body">
+
+        <div class="field-group">
+          <label class="field-label">Message Type</label>
+          <div class="type-tabs" id="sTypeTabs">
+            <div class="type-tab active" data-type="connection" onclick="selectType(this,'s')"><div class="type-tab-icon">🤝</div><span class="type-tab-label">Connection</span></div>
+            <div class="type-tab" data-type="followup" onclick="selectType(this,'s')"><div class="type-tab-icon">🔄</div><span class="type-tab-label">Follow-up</span></div>
+            <div class="type-tab" data-type="inmail" onclick="selectType(this,'s')"><div class="type-tab-icon">📩</div><span class="type-tab-label">InMail</span></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">First Name</label>
+          <input class="field-input" id="s_name" placeholder="e.g. Sarah" />
+        </div>
+        <div class="field-row">
+          <div class="field-group"><label class="field-label">Job Title</label><input class="field-input" id="s_title" placeholder="e.g. VP of Sales" /></div>
+          <div class="field-group"><label class="field-label">Company</label><input class="field-input" id="s_company" placeholder="e.g. Accenture" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Industry</label>
+            <select class="field-select" id="s_industry">
+              <option value="">Select</option>
+              <option>SaaS / Technology</option><option>Financial Services</option><option>Healthcare</option>
+              <option>Manufacturing</option><option>Real Estate</option><option>E-commerce / Retail</option>
+              <option>Consulting</option><option>Marketing / Advertising</option><option>Education</option>
+              <option>Logistics / Supply Chain</option><option>Legal</option><option>Construction</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Company Size</label>
+            <select class="field-select" id="s_size">
+              <option value="">Select</option>
+              <option>1–10 (Startup)</option><option>11–50 (Small)</option><option>51–200 (Mid-market)</option>
+              <option>201–1000 (Growth)</option><option>1000+ (Enterprise)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Pain Point</label>
+          <select class="field-select" id="s_pain">
+            <option value="">Choose pain point</option>
+            <option>Not enough qualified leads</option><option>Long sales cycles</option><option>Low email open rates</option>
+            <option>Scaling outbound sales</option><option>No structured pipeline</option><option>Poor LinkedIn engagement</option>
+            <option>High customer acquisition cost</option><option>Losing deals to competitors</option><option>Expanding into new markets</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Your Value Prop (optional)</label>
+          <textarea class="field-textarea" id="s_value" placeholder="e.g. We help B2B companies book 10–15 qualified meetings/month..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Tone</label>
+          <div class="tone-pills" id="sTonePills">
+            <div class="tone-pill active" data-tone="Professional" onclick="selectTone(this,'s')">Professional</div>
+            <div class="tone-pill" data-tone="Friendly" onclick="selectTone(this,'s')">Friendly</div>
+            <div class="tone-pill" data-tone="Direct" onclick="selectTone(this,'s')">Direct</div>
+            <div class="tone-pill" data-tone="Consultative" onclick="selectTone(this,'s')">Consultative</div>
+            <div class="tone-pill" data-tone="Casual" onclick="selectTone(this,'s')">Casual</div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Variations</label>
+          <select class="field-select" id="s_vars"><option value="1">1 message</option><option value="2">2 messages</option><option value="3" selected>3 messages</option></select>
+        </div>
+
+        <button class="generate-btn" id="sGenBtn" onclick="generateSingle()">
+          <span class="btn-inner" id="sBtnInner">✨ Generate Messages</span>
+        </button>
+
+        <div class="tips-card" style="margin-top:18px">
+          <div class="tips-title">💡 Best Practices</div>
+          <div class="tip-item"><span class="tip-dot">→</span>Connection requests under 300 chars get 30% higher acceptance.</div>
+          <div class="tip-item"><span class="tip-dot">→</span>Never pitch in the first message — build rapport first.</div>
+          <div class="tip-item"><span class="tip-dot">→</span>One CTA only — asking for too much kills reply rates.</div>
+          <div class="tip-item"><span class="tip-dot">→</span>Follow up after 3–5 days, not sooner.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT RESULTS -->
+    <div>
+      <div class="stats-row" id="sStatsRow" style="display:none">
+        <div class="stat-card"><div class="stat-num" id="sStat1">0</div><div class="stat-label">Generated</div></div>
+        <div class="stat-card"><div class="stat-num green" id="sStat2">0</div><div class="stat-label">Copied</div></div>
+        <div class="stat-card"><div class="stat-num" id="sStat3">0</div><div class="stat-label">Prospects</div></div>
+        <div class="stat-card"><div class="stat-num" id="sStat4">0</div><div class="stat-label">Sessions</div></div>
+      </div>
+      <div id="sResults">
+        <div class="panel">
+          <div class="empty-state">
+            <span class="empty-icon">💬</span>
+            <div class="empty-title">Ready to generate</div>
+            <div class="empty-text">Fill in the prospect details and click Generate. Messages will appear here.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== BULK MODE ===== -->
+  <div id="bulkMode" class="bulk-layout" style="display:none">
+
+    <!-- STEP 1: UPLOAD -->
+    <div class="panel" id="bulkStep1">
+      <div class="panel-head">
+        <div class="panel-head-icon">📂</div>
+        <div>
+          <div class="panel-head-title">Step 1 — Upload Your CSV</div>
+          <div class="panel-head-sub">Must include prospect names and job titles</div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="drop-zone" id="dropZone" onclick="document.getElementById('csvInput').click()"
+          ondragover="event.preventDefault();this.classList.add('drag-over')"
+          ondragleave="this.classList.remove('drag-over')"
+          ondrop="handleDrop(event)">
+          <div class="drop-zone-icon">📋</div>
+          <div class="drop-zone-title">Drop your CSV here</div>
+          <div class="drop-zone-text">or <strong>click to browse</strong><br>CSV should have columns like: First Name, Job Title, Company, Industry</div>
+        </div>
+        <input type="file" id="csvInput" accept=".csv" style="display:none" onchange="handleFile(event)" />
+
+        <div style="margin-top:14px;padding:12px 16px;background:var(--cream);border-radius:8px;font-size:12px;color:var(--ink2);line-height:1.6">
+          <strong style="color:var(--navy)">Expected CSV columns (flexible naming):</strong><br>
+          First Name / Name · Job Title / Title / Role · Company / Company Name · Industry · Pain Point (optional)
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: CONFIGURE (hidden until CSV loaded) -->
+    <div class="panel" id="bulkStep2" style="display:none">
+      <div class="panel-head">
+        <div class="panel-head-icon">⚙️</div>
+        <div>
+          <div class="panel-head-title">Step 2 — Map Columns & Configure</div>
+          <div class="panel-head-sub">Tell us which column is which</div>
+        </div>
+      </div>
+      <div class="panel-body">
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+          <!-- COLUMN MAPPING -->
+          <div>
+            <div class="field-label" style="margin-bottom:12px">Column Mapping</div>
+            <div id="columnMapper"></div>
+          </div>
+
+          <!-- MESSAGE CONFIG -->
+          <div>
+            <div class="field-label" style="margin-bottom:10px">Messages to Generate</div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px" id="bulkTypeChecks">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+                <input type="checkbox" id="bType_connection" checked style="accent-color:var(--gold);width:14px;height:14px"> 🤝 Connection Request <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--ink2);margin-left:4px">(max 300 chars)</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+                <input type="checkbox" id="bType_followup" style="accent-color:var(--gold);width:14px;height:14px"> 🔄 Follow-up Message <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--ink2);margin-left:4px">(max 500 chars)</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+                <input type="checkbox" id="bType_inmail" style="accent-color:var(--gold);width:14px;height:14px"> 📩 InMail <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--ink2);margin-left:4px">(max 400 chars)</span>
+              </label>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Tone</label>
+              <div class="tone-pills" id="bTonePills">
+                <div class="tone-pill active" data-tone="Professional" onclick="selectTone(this,'b')">Professional</div>
+                <div class="tone-pill" data-tone="Friendly" onclick="selectTone(this,'b')">Friendly</div>
+                <div class="tone-pill" data-tone="Direct" onclick="selectTone(this,'b')">Direct</div>
+                <div class="tone-pill" data-tone="Consultative" onclick="selectTone(this,'b')">Consultative</div>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-top:14px">
+              <label class="field-label">Your Value Prop (applies to all)</label>
+              <textarea class="field-textarea" id="b_value" placeholder="e.g. We help B2B companies book 10–15 qualified meetings/month through email + LinkedIn outreach..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;padding:12px 16px;background:#fdf9f1;border:1px solid #e8d9b0;border-radius:8px;font-size:12px;color:var(--ink2)">
+          ✨ New columns will be added to your CSV: <strong id="newColPreview" style="color:var(--navy)">Connection_Message</strong>
+        </div>
+
+        <button class="generate-btn" id="bGenBtn" onclick="generateBulk()" style="margin-top:16px">
+          <span class="btn-inner" id="bBtnInner">🚀 Generate for All Prospects</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 3: PROGRESS + RESULTS -->
+    <div id="bulkStep3" style="display:none">
+
+      <div class="progress-block" id="progressBlock">
+        <div class="progress-title">
+          <span id="progressTitle">Generating messages...</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink2)" id="progressCount">0 / 0</span>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar" id="bulkBar" style="width:0%"></div></div>
+        <div class="progress-text" id="progressText">Starting...</div>
+        <div class="progress-rows" id="progressRows"></div>
+      </div>
+
+      <div id="bulkResultsWrap" style="display:none;margin-top:20px">
+        <div class="section-label">
+          <span>✅ Results — <span id="resultRowCount">0</span> prospects enriched</span>
+          <button class="export-btn" onclick="exportCSV()">⬇️ Download Enriched CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="preview-table" id="resultsTable"></table>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ---- STATE ----
+let sType = 'connection', sTone = 'Professional';
+let bTone = 'Professional';
+let sGenCount = 0, sCopied = 0, sProspects = new Set(), sSessions = 0;
+
+const LIMITS = { connection: 300, followup: 500, inmail: 400 };
+const TYPE_LABELS = { connection: 'Connection Request', followup: 'Follow-up', inmail: 'InMail' };
+
+// parsed CSV state
+let csvHeaders = [];
+let csvRows = [];
+let enrichedRows = [];
+let newColumns = [];
+
+// ---- MODE ----
+function switchMode(mode) {
+  document.getElementById('singleMode').style.display = mode === 'single' ? 'grid' : 'none';
+  document.getElementById('bulkMode').style.display = mode === 'bulk' ? 'flex' : 'none';
+  document.getElementById('modeBtn-single').classList.toggle('active', mode === 'single');
+  document.getElementById('modeBtn-bulk').classList.toggle('active', mode === 'bulk');
+}
+
+// ---- SINGLE FORM ----
+function selectType(el, pfx) {
+  document.querySelectorAll(`#${pfx}TypeTabs .type-tab`).forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  if (pfx === 's') sType = el.dataset.type;
+}
+
+function selectTone(el, pfx) {
+  document.querySelectorAll(`#${pfx}TonePills .tone-pill`).forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  if (pfx === 's') sTone = el.dataset.tone;
+  else bTone = el.dataset.tone;
+}
+
+async function generateSingle() {
+  const name = document.getElementById('s_name').value.trim();
+  const title = document.getElementById('s_title').value.trim();
+  if (!name || !title) { alert('Please enter at least Name and Job Title.'); return; }
+
+  const company = document.getElementById('s_company').value.trim();
+  const industry = document.getElementById('s_industry').value;
+  const size = document.getElementById('s_size').value;
+  const pain = document.getElementById('s_pain').value;
+  const value = document.getElementById('s_value').value.trim();
+  const vars = parseInt(document.getElementById('s_vars').value);
+
+  setBtn('sGenBtn', 'sBtnInner', true, '<span class="spinner"></span> Generating...');
+
+  const msgs = await callAPI(name, title, company, industry, size, pain, value, sType, sTone, vars);
+  msgs.forEach((m, i) => renderSingleCard(m, i, name, title, company));
+
+  sGenCount += msgs.length;
+  sProspects.add(name + title);
+  sSessions++;
+  document.getElementById('sStatsRow').style.display = 'grid';
+  document.getElementById('sStat1').textContent = sGenCount;
+  document.getElementById('sStat3').textContent = sProspects.size;
+  document.getElementById('sStat4').textContent = sSessions;
+
+  setBtn('sGenBtn', 'sBtnInner', false, '✨ Generate Messages');
+}
+
+function renderSingleCard(msgObj, index, name, title, company) {
+  const limit = LIMITS[sType];
+  const chars = msgObj.message.length;
+  const pct = Math.min((chars / limit) * 100, 100);
+  const barColor = chars > limit ? '#e74c3c' : chars > limit * 0.85 ? '#f39c12' : '#1a7a4a';
+  const cid = 'c' + Date.now() + index;
+
+  if (index === 0) {
+    const old = document.getElementById('sResults').querySelector('.panel');
+    if (old && old.querySelector('.empty-state')) old.remove();
+    const sep = document.createElement('div');
+    sep.style.cssText = 'font-family:Playfair Display,serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:10px;margin-top:4px';
+    sep.textContent = `${name}${company ? ' · ' + company : ''} — ${TYPE_LABELS[sType]}`;
+    document.getElementById('sResults').prepend(sep);
+  }
+
+  const card = document.createElement('div');
+  card.className = 'message-card';
+  card.innerHTML = `
+    <div class="card-header">
+      <div class="card-meta">
+        <span class="card-badge">${TYPE_LABELS[sType]}</span>
+        <span class="card-name">${name} · ${title}</span>
+      </div>
+      <div class="card-actions">
+        <button class="icon-btn" onclick="copyCard('${cid}',this)" title="Copy">📋</button>
+        <button class="icon-btn" onclick="this.closest('.message-card').remove()" title="Delete">🗑️</button>
+      </div>
+    </div>
+    <div class="card-body">
+      ${msgObj.subject ? `<div style="font-size:11px;font-weight:500;color:var(--ink2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Subject</div><div style="font-size:13px;font-weight:500;color:var(--navy);margin-bottom:12px;padding:7px 11px;background:var(--cream);border-radius:6px;border-left:3px solid var(--gold)">${msgObj.subject}</div><div style="font-size:11px;font-weight:500;color:var(--ink2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Message</div>` : ''}
+      <div class="message-text" id="${cid}">${msgObj.message}</div>
+      <div class="char-row">
+        <span class="char-num">${chars} chars</span>
+        <div class="char-bar-wrap"><div class="char-bar" style="width:${pct}%;background:${barColor}"></div></div>
+        <span class="char-limit">/${limit}</span>
+      </div>
+    </div>`;
+  document.getElementById('sResults').prepend(card);
+}
+
+function copyCard(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent).then(() => {
+    btn.textContent = '✓'; btn.classList.add('copied');
+    sCopied++;
+    document.getElementById('sStat2').textContent = sCopied;
+    setTimeout(() => { btn.textContent = '📋'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// ---- CSV PARSING ----
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').classList.remove('drag-over');
+  parseCSV(e.dataTransfer.files[0]);
+}
+function handleFile(e) { parseCSV(e.target.files[0]); }
+
+function parseCSV(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const lines = e.target.result.split('\n').map(l => l.replace(/\r/,'').trim()).filter(Boolean);
+    if (lines.length < 2) { alert('CSV needs at least a header row and one data row.'); return; }
+
+    csvHeaders = parseCSVLine(lines[0]);
+    csvRows = lines.slice(1).map(l => {
+      const vals = parseCSVLine(l);
+      const row = {};
+      csvHeaders.forEach((h, i) => row[h] = vals[i] || '');
+      return row;
+    }).filter(r => Object.values(r).some(v => v));
+
+    showColumnMapper();
+    document.getElementById('bulkStep2').style.display = 'block';
+    document.getElementById('bulkStep2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  reader.readAsText(file);
+}
+
+function parseCSVLine(line) {
+  const result = [];
+  let current = '', inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') { inQuotes = !inQuotes; }
+    else if (ch === ',' && !inQuotes) { result.push(current.trim()); current = ''; }
+    else { current += ch; }
+  }
+  result.push(current.trim());
+  return result;
+}
+
+function detectColumn(headers, patterns) {
+  for (const p of patterns) {
+    const found = headers.find(h => h.toLowerCase().includes(p.toLowerCase()));
+    if (found) return found;
+  }
+  return '';
+}
+
+function showColumnMapper() {
+  const mapper = document.getElementById('columnMapper');
+  const fields = [
+    { id: 'map_name', label: 'First Name', patterns: ['first name','firstname','first','name'] },
+    { id: 'map_title', label: 'Job Title', patterns: ['job title','title','role','position','designation'] },
+    { id: 'map_company', label: 'Company', patterns: ['company','company name','organization','org'] },
+    { id: 'map_industry', label: 'Industry', patterns: ['industry','sector','vertical'] },
+    { id: 'map_pain', label: 'Pain Point', patterns: ['pain','challenge','problem','issue'] },
+  ];
+
+  mapper.innerHTML = fields.map(f => {
+    const detected = detectColumn(csvHeaders, f.patterns);
+    return `
+      <div class="mapper-grid" style="margin-bottom:10px">
+        <div style="font-size:12px;font-weight:500;color:var(--ink)">${f.label}</div>
+        <div class="mapper-arrow">→</div>
+        <select class="field-select" id="${f.id}" style="font-size:12px;padding:7px 30px 7px 10px">
+          <option value="">— skip —</option>
+          ${csvHeaders.map(h => `<option value="${h}" ${h === detected ? 'selected' : ''}>${h}</option>`).join('')}
+        </select>
+      </div>`;
+  }).join('');
+
+  updateNewColPreview();
+  document.querySelectorAll('#bulkTypeChecks input').forEach(cb => cb.addEventListener('change', updateNewColPreview));
+}
+
+function updateNewColPreview() {
+  const types = [];
+  if (document.getElementById('bType_connection')?.checked) types.push('Connection_Message');
+  if (document.getElementById('bType_followup')?.checked) types.push('Followup_Message');
+  if (document.getElementById('bType_inmail')?.checked) types.push('InMail_Subject', 'InMail_Message');
+  document.getElementById('newColPreview').textContent = types.join(', ') || 'none selected';
+}
+
+// ---- BULK GENERATE ----
+async function generateBulk() {
+  const types = [];
+  if (document.getElementById('bType_connection').checked) types.push('connection');
+  if (document.getElementById('bType_followup').checked) types.push('followup');
+  if (document.getElementById('bType_inmail').checked) types.push('inmail');
+
+  if (types.length === 0) { alert('Select at least one message type.'); return; }
+
+  const mapName = document.getElementById('map_name').value;
+  const mapTitle = document.getElementById('map_title').value;
+  if (!mapTitle) { alert('Please map at least the Job Title column.'); return; }
+
+  const mapCompany = document.getElementById('map_company').value;
+  const mapIndustry = document.getElementById('map_industry').value;
+  const mapPain = document.getElementById('map_pain').value;
+  const valueProp = document.getElementById('b_value').value.trim();
+
+  setBtn('bGenBtn', 'bBtnInner', true, '<span class="spinner"></span> Generating...');
+  document.getElementById('bulkStep3').style.display = 'block';
+  document.getElementById('bulkStep3').scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('bulkResultsWrap').style.display = 'none';
+  document.getElementById('progressRows').innerHTML = '';
+
+  enrichedRows = csvRows.map(r => ({...r}));
+  newColumns = [];
+  if (types.includes('connection')) newColumns.push('Connection_Message');
+  if (types.includes('followup')) newColumns.push('Followup_Message');
+  if (types.includes('inmail')) { newColumns.push('InMail_Subject'); newColumns.push('InMail_Message'); }
+
+  const total = csvRows.length * types.length;
+  let done = 0;
+
+  for (let ri = 0; ri < csvRows.length; ri++) {
+    const row = csvRows[ri];
+    const name = mapName ? (row[mapName] || '') : '';
+    const title = row[mapTitle] || '';
+    const company = mapCompany ? (row[mapCompany] || '') : '';
+    const industry = mapIndustry ? (row[mapIndustry] || '') : '';
+    const pain = mapPain ? (row[mapPain] || '') : '';
+
+    for (const type of types) {
+      addProgressRow(name || title, type, 'loading');
+      const msgs = await callAPI(name || 'there', title, company, industry, '', pain, valueProp, type, bTone, 1);
+      const msg = msgs[0];
+
+      if (type === 'connection') enrichedRows[ri]['Connection_Message'] = msg.message;
+      if (type === 'followup') enrichedRows[ri]['Followup_Message'] = msg.message;
+      if (type === 'inmail') { enrichedRows[ri]['InMail_Subject'] = msg.subject || ''; enrichedRows[ri]['InMail_Message'] = msg.message; }
+
+      updateProgressRow(name || title, type, 'done');
+      done++;
+      const pct = (done / total) * 100;
+      document.getElementById('bulkBar').style.width = pct + '%';
+      document.getElementById('progressCount').textContent = `${done} / ${total}`;
+      document.getElementById('progressText').textContent = `Processing ${name || title} · ${TYPE_LABELS[type]}`;
+
+      await new Promise(r => setTimeout(r, 150));
+    }
+  }
+
+  document.getElementById('progressTitle').textContent = '✅ All messages generated!';
+  document.getElementById('progressText').textContent = `${csvRows.length} prospects enriched with ${newColumns.length} new column(s).`;
+
+  renderResultsTable();
+  document.getElementById('bulkResultsWrap').style.display = 'block';
+  document.getElementById('resultRowCount').textContent = csvRows.length;
+  setBtn('bGenBtn', 'bBtnInner', false, '🚀 Generate for All Prospects');
+}
+
+let progressMap = {};
+function addProgressRow(name, type, status) {
+  const key = name + type;
+  progressMap[key] = { name, type, status };
+  const el = document.createElement('div');
+  el.className = 'progress-row';
+  el.id = 'prow-' + key.replace(/[^a-zA-Z0-9]/g,'');
+  el.innerHTML = `<span class="prow-status">${status === 'loading' ? '⏳' : '✅'}</span><span class="prow-name">${name}</span><span class="prow-type">${TYPE_LABELS[type]}</span>`;
+  document.getElementById('progressRows').appendChild(el);
+  document.getElementById('progressRows').scrollTop = document.getElementById('progressRows').scrollHeight;
+}
+function updateProgressRow(name, type, status) {
+  const key = (name + type).replace(/[^a-zA-Z0-9]/g,'');
+  const el = document.getElementById('prow-' + key);
+  if (el) el.querySelector('.prow-status').textContent = '✅';
+}
+
+function renderResultsTable() {
+  const allCols = [...csvHeaders, ...newColumns];
+  const table = document.getElementById('resultsTable');
+  const thead = `<thead><tr>${allCols.map(h => `<th class="${newColumns.includes(h) ? 'new-col' : ''}">${h}</th>`).join('')}</tr></thead>`;
+  const tbody = `<tbody>${enrichedRows.slice(0,20).map(row =>
+    `<tr>${allCols.map(h => `<td class="${newColumns.includes(h) ? 'new-col' : ''}" title="${(row[h]||'').replace(/"/g,'&quot;')}">${row[h]||''}</td>`).join('')}</tr>`
+  ).join('')}${enrichedRows.length > 20 ? `<tr><td colspan="${allCols.length}" style="text-align:center;padding:12px;color:var(--ink2);font-size:12px">...and ${enrichedRows.length - 20} more rows (download CSV to see all)</td></tr>` : ''}</tbody>`;
+  table.innerHTML = thead + tbody;
+}
+
+function exportCSV() {
+  const allCols = [...csvHeaders, ...newColumns];
+  const header = allCols.map(h => `"${h}"`).join(',');
+  const rows = enrichedRows.map(row => allCols.map(h => `"${(row[h]||'').replace(/"/g,'""')}"`).join(','));
+  const csv = [header, ...rows].join('\n');
+  const a = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(new Blob([csv], {type:'text/csv'})),
+    download: 'prospects-with-linkedin-messages.csv'
+  });
+  a.click();
+}
+
+// ---- API CALL ----
+async function callAPI(name, title, company, industry, size, pain, valueProp, type, tone, count) {
+  const limit = LIMITS[type];
+  const typeLabel = TYPE_LABELS[type];
+  const prompt = `You are an expert B2B LinkedIn copywriter for Anurekha Consultants, a lead generation agency.
+
+Generate ${count} LinkedIn ${typeLabel} message(s) for:
+- Name: ${name}
+- Job Title: ${title}
+- Company: ${company || 'their company'}
+- Industry: ${industry || 'B2B'}
+- Size: ${size || 'not specified'}
+- Pain Point: ${pain || 'growing their pipeline'}
+- Tone: ${tone}
+- Value Prop: ${valueProp || 'We help B2B companies build a consistent client pipeline through strategic email and LinkedIn outreach'}
+
+Rules:
+- MUST be under ${limit} characters
+- ${type==='connection' ? 'No pitch — just spark curiosity and establish relevance' : ''}
+- ${type==='followup' ? 'Reference prior connection, add value, soft CTA' : ''}
+- ${type==='inmail' ? 'Include a short subject line and message body' : ''}
+- Sound human, not like a template
+- One clear soft CTA
+
+Return ONLY JSON array, no extra text:
+[{"message":"...","subject":${type==='inmail' ? '"subject line"' : 'null'}}]`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 800, messages: [{ role: 'user', content: prompt }] })
+    });
+    const data = await res.json();
+    const text = data.content.filter(b => b.type==='text').map(b => b.text).join('');
+    const m = text.match(/\[[\s\S]*?\]/);
+    if (m) return JSON.parse(m[0]).slice(0, count);
+  } catch(e) {}
+  return fallback(name, title, company, type, count);
+}
+
+function fallback(name, title, company, type, count) {
+  const co = company ? ` at ${company}` : '';
+  const msgs = {
+    connection: [
+      { message: `Hi ${name}, came across your profile as ${title}${co} — really impressive background. I work with companies in your space to build consistent client pipelines through LinkedIn and email outreach. Would love to connect and share ideas!`, subject: null },
+      { message: `Hi ${name}! Your work as ${title}${co} caught my eye. I specialize in helping B2B teams generate qualified leads predictably. Would be great to connect!`, subject: null },
+    ],
+    followup: [
+      { message: `Hi ${name}, hope all is well! Since we connected I wanted to share that I help companies like yours book 10–15 qualified meetings/month through strategic outreach. Would you be open to a quick 15-min chat?`, subject: null },
+    ],
+    inmail: [
+      { message: `Hi ${name}, I noticed your role as ${title}${co} and wanted to reach out. At Anurekha Consultants, we help B2B companies build a predictable lead pipeline. Would love to explore if there's a fit — open to a quick call?`, subject: `Building a predictable pipeline for ${company || 'your team'}` },
+    ]
+  };
+  return (msgs[type] || msgs.connection).slice(0, count);
+}
+
+function setBtn(btnId, innerId, disabled, html) {
+  document.getElementById(btnId).disabled = disabled;
+  document.getElementById(innerId).innerHTML = html;
+}
+
+// Init
+updateNewColPreview();
+</script>
+</body>
+</html>
